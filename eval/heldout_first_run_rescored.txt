@@ -1,0 +1,13 @@
+ seed  ml tot%  nv tot%  ml cell%  nv cell% gaps  lost(big) flagged hits  prec  q
+  101   -2.760   -2.977     2.760     3.607 T      4(4)      4    4  1.00  722  recall_big=1.00  lost%=0.193 q%=2.566 unexpl%=-0.0005
+  102   -2.674   -3.869     2.674     4.756 T      4(4)      4    4  1.00  729  recall_big=1.00  lost%=0.08 q%=2.593 unexpl%=-0.0006
+  103   -2.716   -3.681     2.716     4.957 T      5(4)      4    4  1.00  882  recall_big=1.00  lost%=0.267 q%=2.449 unexpl%=-0.0007
+  104   -2.990   -2.929     2.990     4.964 T      5(3)      3    3  1.00  641  recall_big=1.00  lost%=0.339 q%=2.649 unexpl%=-0.0027
+  105   -3.043   -3.481     3.043     4.011 T      5(5)      5    5  1.00  1029  recall_big=1.00  lost%=0.161 q%=2.879 unexpl%=-0.0027
+  106   -2.889   -3.363     2.889     4.299 T      5(5)      5    5  1.00  1039  recall_big=1.00  lost%=0.258 q%=2.63 unexpl%=-0.0011
+  107   -2.675   -3.811     2.675     4.462 T      4(1)      1    1  1.00  1002  recall_big=1.00  lost%=0.01 q%=2.661 unexpl%=-0.0043
+  108   -2.867   -3.692     2.867     5.146 T      5(5)      5    5  1.00  1101  recall_big=1.00  lost%=0.238 q%=2.625 unexpl%=-0.0036
+  109   -2.707   -3.560     2.707     5.036 T      6(6)      6    6  1.00  967  recall_big=1.00  lost%=0.173 q%=2.532 unexpl%=-0.0015
+  110   -3.124   -3.495     3.124     4.894 T      5(5)      5    5  1.00  822  recall_big=1.00  lost%=0.464 q%=2.657 unexpl%=-0.0027
+mean {'meterline_total_err_pct': -2.845, 'naive_total_err_pct': -3.486, 'meterline_cell_err_pct': 2.845, 'naive_cell_err_pct': 4.613}
+lost model-hours with >3 events: 42/42 flagged; all flags 42/42 were real loss; gaps exact 10/10

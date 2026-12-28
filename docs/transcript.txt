@@ -1,0 +1,30 @@
+meterline run: 24,541 events delivered, 24,072 billable requests, days 2026-12-01 to 2026-12-03
+
+Stream
+  offset gaps      2 ranges, 140 offsets never read; replayed 140 from the broker
+                   partition 1: offsets 4476..4525
+                   partition 3: offsets 2839..2928
+  redelivered      336 events read twice at the same offset, kept once
+  same request     252 extra copies dropped by request_id (152 corrections: later count wins)
+  schema drift     751 events used completion_tokens, mapped; 13 model names fixed by casing
+  quarantined      21 events (21 requests not billable until fixed)
+                     14  missing customer
+                      7  negative count
+
+Late events (bucketed by when the request ran, restated after the day closed)
+  2026-12-01  25 late requests  restates the closed day by $0.08
+  2026-12-02  19 late requests  restates the closed day by $0.03
+  2026-12-03  20 late requests  restates the closed day by $0.05
+
+Gateway counters vs ledger (requests per model-hour)
+  counter restarts qwen3-32b at 2026-12-02T13:53Z, qwen3-32b at 2026-12-03T23:02Z (handled as resets)
+  MISSING  gpt-oss-120b   2026-12-01T09Z  counter  123  ledger   72  short  51  ~$0.08 not billed
+  These never reached the topic, so replay can't fix them. Revenue at risk ~$0.08.
+
+Unit economics by model (revenue vs GPU cost, invented prices)
+  deepseek-v3    revenue      $10.85  gpu      $2.46  margin  77.3%
+  gpt-oss-120b   revenue      $16.13  gpu      $6.34  margin  60.7%
+  llama-3.3-70b  revenue      $35.61  gpu      $4.08  margin  88.5%
+  qwen3-32b      revenue       $6.48  gpu      $0.64  margin  90.1%
+
+Billable revenue $69.08   (sum-what-arrived job says $68.34, -1.07%)
